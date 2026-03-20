@@ -3,25 +3,54 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --epm-green: #00843D;
+  --epm-dark: #0f0f1a;
+  --epm-accent: #00b4d8;
+  --epm-orange: #f77f00;
+  --epm-red: #e63946;
+  --epm-blue: #457b9d;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #0f0f1a;
+  color: #e0e0e0;
+  font-family: 'Inter', system-ui, sans-serif;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+.leaflet-container {
+  background: #1a1a2e !important;
+  border-radius: 12px;
 }
+
+.leaflet-popup-content-wrapper {
+  background: #1e1e30 !important;
+  color: #e0e0e0 !important;
+  border: 1px solid rgba(0,180,216,0.3);
+  border-radius: 8px !important;
+}
+
+.leaflet-popup-tip {
+  background: #1e1e30 !important;
+}
+
+.leaflet-control-zoom a {
+  background: #1e1e30 !important;
+  color: #e0e0e0 !important;
+  border-color: rgba(255,255,255,0.1) !important;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #1a1a2e; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeIn 0.5s ease-out; }
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(0,180,216,0.3); }
+  50% { box-shadow: 0 0 20px rgba(0,180,216,0.6); }
+}
+.pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
